@@ -179,7 +179,7 @@ else
     git ${git_common_opt} push origin ${pr_branch}
     sleep 2
     cd aports
-    export GITHUB_TOKEN=$(sed -n 's/^login \(\S\+\).*/\1/p' ${HOME}/.netrc | head -n1)
+    export GITHUB_TOKEN=$(sed -n 's/^password \(\S\+\).*/\1/p' ${HOME}/.netrc | head -n1)
     gh pr create \
       --base master \
       --head ${pr_branch} \
